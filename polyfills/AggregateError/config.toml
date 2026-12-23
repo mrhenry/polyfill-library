@@ -1,8 +1,9 @@
 aliases = [ "es2021" ]
 dependencies = [
-	"_ESAbstract.CreateDataPropertyOrThrow",
+	"_ESAbstract.CreateNonEnumerableDataPropertyOrThrow",
 	"_ESAbstract.CreateMethodProperty",
 	"_ESAbstract.IterableToList",
+	"_ESAbstract.IsArray",
 	"_ErrorConstructor",
 ]
 license = "MIT"
