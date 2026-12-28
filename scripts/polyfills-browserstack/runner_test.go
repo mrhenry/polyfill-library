@@ -942,6 +942,40 @@ func TestRunnerRetriesASessionThatFailsToStart(t *testing.T) {
 	}
 }
 
+// TestRunnerStopsAfterMaxAttempts proves a browser whose session keeps failing
+// to start is retried up to its browser-specific limit, then fails the job.
+func TestRunnerStopsAfterMaxAttempts(t *testing.T) {
+	for _, tt := range []struct {
+		browser string
+		want    int
+	}{
+		{"chrome/32.0", maxAttempts},
+		{"edge/16.0", edge16MaxAttempts},
+	} {
+		t.Run(tt.browser, func(t *testing.T) {
+			var calls int
+
+			dial := func(context.Context, browserstack.Browser, string) (browserstack.Driver, error) {
+				calls++
+
+				return nil, errors.New("Failed to create session")
+			}
+
+			j := testJob(tt.browser, "r1-003"+tt.browser)
+
+			testRunner(dial, testserver.New(traceServer(t, 0).URL)).runJob(context.Background(), j)
+
+			if calls != tt.want {
+				t.Errorf("dial calls = %d, want %d", calls, tt.want)
+			}
+
+			if j.state.status().err == nil {
+				t.Error("runJob recorded no error after every start failed")
+			}
+		})
+	}
+}
+
 // TestRunnerReplacesADeadSession covers the replacement branch: a session whose
 // browser never issued a request is discarded and the job retried.
 func TestRunnerReplacesADeadSession(t *testing.T) {

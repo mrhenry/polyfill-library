@@ -67,6 +67,11 @@ const (
 	// retried.
 	maxAttempts = 3
 
+	// edge16MaxAttempts gives Edge 16 more retries: its pool contains
+	// intermittently broken machines, so several starts can fail before one
+	// lands on a healthy machine.
+	edge16MaxAttempts = 5
+
 	// retryDelay is the pause between attempts that failed to start a session.
 	retryDelay = 30 * time.Second
 
