@@ -149,6 +149,21 @@ func TestCapabilitiesForDesktopPlatform(t *testing.T) {
 	}
 }
 
+// TestCapabilitiesForEdgeDoNotRequestLegacySelenium proves Edge uses the same
+// W3C path as every other browser; requesting Selenium 3 makes Edge 16 hang or
+// answer in the retired JSON Wire Protocol shape.
+func TestCapabilitiesForEdgeDoNotRequestLegacySelenium(t *testing.T) {
+	always := alwaysMatch(t, CapabilitiesFor(
+		Browser{Browser: "edge", BrowserVersion: "16.0"},
+		"session", "",
+	))
+
+	options, _ := always["bstack:options"].(map[string]any)
+	if _, ok := options["seleniumVersion"]; ok {
+		t.Errorf("bstack:options = %v, must not request legacy Selenium", options)
+	}
+}
+
 func TestHasPreference(t *testing.T) {
 	if !HasPreference("ie/10.0") {
 		t.Error("ie/10.0 should have a pinned platform")

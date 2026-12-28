@@ -207,12 +207,6 @@ func CapabilitiesFor(b Browser, sessionName, localIdentifier string) Capabilitie
 			caps.BStack["osVersion"] = b.OSVersion
 		}
 
-		// BrowserStack otherwise picks a recent Edge over the EdgeHTML builds
-		// the pinned legacy versions need.
-		if b.Browser == "edge" {
-			caps.BStack["seleniumVersion"] = "3.5.2"
-		}
-
 		return caps
 	}
 
