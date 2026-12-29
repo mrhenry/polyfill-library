@@ -174,6 +174,20 @@ func TestHasPreference(t *testing.T) {
 	}
 }
 
+// TestCapabilitiesForEdge16SkipNetworkLogs proves Edge 16 does not request
+// network logs, which break its session startup on some BrowserStack machines.
+func TestCapabilitiesForEdge16SkipNetworkLogs(t *testing.T) {
+	always := alwaysMatch(t, CapabilitiesFor(
+		Browser{Browser: "edge", BrowserVersion: "16.0"},
+		"session", "",
+	))
+
+	options, _ := always["bstack:options"].(map[string]any)
+	if _, ok := options["networkLogs"]; ok {
+		t.Errorf("bstack:options = %v, must not request network logs for Edge 16", options)
+	}
+}
+
 // TestCapabilitiesEnableSessionLogs proves every session records what a failure
 // report reads back: the browser console, the network traffic and the session
 // log itself.

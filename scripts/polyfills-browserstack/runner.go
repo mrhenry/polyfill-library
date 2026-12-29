@@ -54,15 +54,6 @@ func newRunner(dial dialFunc, testServer *testserver.Client, gate *capacityGate,
 	}
 }
 
-// maxAttemptsFor returns how many session-start attempts a browser gets.
-func maxAttemptsFor(browser string) int {
-	if browser == "edge/16.0" {
-		return edge16MaxAttempts
-	}
-
-	return maxAttempts
-}
-
 // action is what runJob should do after an attempt fails.
 type action int
 
@@ -197,7 +188,7 @@ func (r *runner) runJob(ctx context.Context, j *job) {
 		case actionRetryStart:
 			attempts++
 
-			if attempts >= maxAttemptsFor(j.name) {
+			if attempts >= maxAttempts {
 				j.state.setError(lastErr)
 
 				return

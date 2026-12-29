@@ -950,7 +950,7 @@ func TestRunnerStopsAfterMaxAttempts(t *testing.T) {
 		want    int
 	}{
 		{"chrome/32.0", maxAttempts},
-		{"edge/16.0", edge16MaxAttempts},
+		{"edge/16.0", maxAttempts},
 	} {
 		t.Run(tt.browser, func(t *testing.T) {
 			var calls int
