@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### Unreleased
+
+- Fix unknown feature names discarding all other polyfills from the generated bundle
+
 #### v5.3.1
 
 - Rename `IteratorHelpersUtils` to `IteratorHelpers` to better fit existing naming patterns
