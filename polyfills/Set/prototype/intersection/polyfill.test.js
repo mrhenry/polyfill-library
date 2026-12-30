@@ -40,4 +40,15 @@ describe("intersection", function () {
 			Set.prototype.intersection.call(new Set(), {});
 		}, TypeError);
 	});
+
+	it("should throw a RangeError when a set-like `size` is negative", function () {
+		var other = {
+			size: -1,
+			has: function () { return false; },
+			keys: function () { return { next: function () { return { done: true }; } }; }
+		};
+		proclaim.throws(function () {
+			Set.prototype.intersection.call(new Set([1]), other);
+		}, RangeError);
+	});
 });
