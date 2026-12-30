@@ -19,7 +19,7 @@ function GetSetRecord(obj) {
 	var intSize = ToIntegerOrInfinity(numSize);
 	// 7. If intSize < 0, throw a RangeError exception.
 	if (intSize < 0) {
-		throw new TypeError("size must be non-negative");
+		throw new RangeError("size must be non-negative");
 	}
 	// 8. Let has be ? Get(obj, "has").
 	var has = Get(obj, "has");
