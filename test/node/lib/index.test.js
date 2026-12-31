@@ -252,6 +252,67 @@ describe('.getPolyfillString', async () => {
 		});
 	});
 
+	it('should keep known polyfills for unrecognised features', async () => {
+		const bundle = await polyfillio.getPolyfillString({
+			features: {
+				'Object.groupBy': {},
+				'example.missingFeature': {}
+			},
+			ua: new UA('ie/9'),
+			minify: false
+		});
+
+		assert.ok(bundle.includes('* - Object.groupBy, License:'));
+		assert.ok(bundle.includes('CreateMethodProperty(Object, "groupBy"'));
+		assert.ok(bundle.includes('These features were not recognised:'));
+		assert.ok(bundle.includes('* - example.missingFeature'));
+	});
+
+	it('should keep known polyfills for unrecognised features in either order', async () => {
+		const bundle = await polyfillio.getPolyfillString({
+			features: {
+				'example.missingFeature': {},
+				'Object.groupBy': {}
+			},
+			ua: new UA('ie/9'),
+			minify: false
+		});
+
+		assert.ok(bundle.includes('CreateMethodProperty(Object, "groupBy"'));
+		assert.ok(bundle.includes('* - example.missingFeature'));
+	});
+
+	it('should keep known polyfills for unrecognised features when minified', async () => {
+		const bundle = await polyfillio.getPolyfillString({
+			features: {
+				'Object.groupBy': {},
+				'example.missingFeature': {}
+			},
+			ua: new UA('ie/9'),
+			minify: true
+		});
+
+		assert.ok(bundle.includes('CreateMethodProperty(Object,"groupBy"'));
+	});
+
+	it('should keep known polyfills for falsy entries in the polyfills option', async () => {
+		const polyfills = await polyfillio.getPolyfills({
+			features: {
+				'Object.groupBy': {}
+			},
+			ua: new UA('ie/9')
+		});
+		polyfills['example.missingFeature'] = undefined;
+
+		const bundle = await polyfillio.getPolyfillString({
+			polyfills,
+			ua: new UA('ie/9'),
+			minify: false
+		});
+
+		assert.ok(bundle.includes('CreateMethodProperty(Object, "groupBy"'));
+	});
+
 	await it('should support streaming output', async () => {
 		return new Promise((resolve) => {
 			const ReadableStream = require('node:stream').Readable;

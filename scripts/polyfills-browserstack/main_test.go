@@ -58,7 +58,7 @@ func TestMatrixSelectionIsStable(t *testing.T) {
 	}
 
 	wantCounts := map[string]int{
-		"":              263,
+		"":              280,
 		"ie":            3,
 		"chrome/1 - 50": 19,
 		"edge":          6,

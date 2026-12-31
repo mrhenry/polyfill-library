@@ -177,7 +177,6 @@ func CapabilitiesFor(b Browser, sessionName, localIdentifier string) Capabilitie
 			"debug":       true,
 			// Warnings as well as errors: the failure report shows both levels.
 			"consoleLogs": "warnings",
-			"networkLogs": true,
 			// Stops a session whose client has gone away from holding a
 			// parallel slot. Kept above navigateTimeout.
 			"idleTimeout": 300,
@@ -187,6 +186,11 @@ func CapabilitiesFor(b Browser, sessionName, localIdentifier string) Capabilitie
 
 	if localIdentifier != "" {
 		caps.BStack["localIdentifier"] = localIdentifier
+	}
+
+	// Network logging breaks Edge 16 session startup on some BrowserStack machines.
+	if !(strings.EqualFold(b.Browser, "edge") && b.BrowserVersion == "16.0") {
+		caps.BStack["networkLogs"] = true
 	}
 
 	// Desktop browsers are keyed by browser/browser_version.
@@ -205,12 +209,6 @@ func CapabilitiesFor(b Browser, sessionName, localIdentifier string) Capabilitie
 
 		if b.OSVersion != "" {
 			caps.BStack["osVersion"] = b.OSVersion
-		}
-
-		// BrowserStack otherwise picks a recent Edge over the EdgeHTML builds
-		// the pinned legacy versions need.
-		if b.Browser == "edge" {
-			caps.BStack["seleniumVersion"] = "3.5.2"
 		}
 
 		return caps
