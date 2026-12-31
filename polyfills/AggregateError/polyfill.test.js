@@ -107,3 +107,32 @@ describe('AggregateError', function () {
 		});
 	}
 });
+
+it('has non-enumerable message, stack and errors properties', function () {
+	var error = new AggregateError([], 'm');
+	proclaim.isNotEnumerable(error, 'message');
+	proclaim.isNotEnumerable(error, 'stack');
+	proclaim.isNotEnumerable(error, 'errors');
+	proclaim.deepEqual(Object.keys(error), []);
+});
+
+it('does not have an own name property', function () {
+	var error = new AggregateError([], 'm');
+	proclaim.isFalse(Object.prototype.hasOwnProperty.call(error, 'name'));
+	proclaim.equal(error.name, 'AggregateError');
+});
+
+it('has a non-enumerable name on the prototype', function () {
+	proclaim.equal(AggregateError.prototype.name, 'AggregateError');
+	proclaim.isNotEnumerable(AggregateError.prototype, 'name');
+});
+
+it('has a non-enumerable constructor on the prototype', function () {
+	proclaim.equal(AggregateError.prototype.constructor, AggregateError);
+	proclaim.isNotEnumerable(AggregateError.prototype, 'constructor');
+});
+
+it('has a non-enumerable empty message on the prototype', function () {
+	proclaim.equal(AggregateError.prototype.message, '');
+	proclaim.isNotEnumerable(AggregateError.prototype, 'message');
+});
